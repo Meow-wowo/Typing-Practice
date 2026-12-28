@@ -1,0 +1,212 @@
+:root {
+  --bg: #fff8ee;
+  --card: #ffffff;
+  --ink: #3c342e;
+  --muted: #7a6f67;
+  --primary: #ff8a5b;
+  --primary-dark: #e86f3f;
+  --mint: #5ec2a6;
+  --sky: #6db8f7;
+  --lemon: #ffd166;
+  --berry: #f284b6;
+  --radius: 22px;
+  --shadow: 0 10px 24px rgba(122, 92, 65, 0.12);
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: "Fredoka", "Noto Sans TC", sans-serif;
+  background: radial-gradient(circle at top left, #ffeed6, #fff8ee 45%, #eaf7f2 100%);
+  color: var(--ink);
+  min-height: 100vh;
+}
+
+.hidden { display: none !important; }
+
+/* 頂部列 */
+.topbar {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 14px 24px;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(8px);
+  border-bottom: 3px solid #ffe4c4;
+  position: sticky; top: 0; z-index: 20;
+}
+.brand { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+.brand-icon { font-size: 28px; }
+.brand-title { font-size: 22px; font-weight: 900; color: #e86f3f; }
+.topbar-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.user-badge {
+  display: flex; align-items: center; gap: 8px;
+  background: #fff3e0; padding: 6px 12px; border-radius: 999px;
+  border: 2px solid #ffd5a8; font-weight: 700;
+}
+.badge-stars { color: #d97706; }
+
+/* 按鈕 */
+button { font-family: inherit; cursor: pointer; border: none; transition: transform 0.15s, background 0.15s; }
+button:active { transform: scale(0.96); }
+.primary-btn {
+  background: var(--primary); color: #fff; font-weight: 700;
+  padding: 10px 22px; border-radius: 999px; font-size: 16px;
+  box-shadow: 0 4px 0 var(--primary-dark);
+}
+.primary-btn:hover { background: #ff7a45; }
+.large-btn { width: 100%; padding: 14px; font-size: 19px; margin-top: 8px; }
+.secondary-btn {
+  background: #efe6dc; color: var(--ink); font-weight: 700;
+  padding: 10px 20px; border-radius: 999px; font-size: 16px;
+}
+.icon-btn, .back-btn {
+  background: #fff; color: var(--ink); border: 2px solid #eadccf;
+  padding: 8px 14px; border-radius: 999px; font-weight: 700;
+}
+.mini-btn {
+  background: #fff; border: 1.5px solid #ffd5a8; border-radius: 999px;
+  padding: 3px 9px; font-size: 12px; font-weight: 700; color: var(--ink);
+}
+.text-btn { background: transparent; color: #e86f3f; font-weight: 700; text-decoration: underline; }
+
+/* 視圖容器 */
+.view { display: none; max-width: 980px; margin: 24px auto; padding: 0 18px 40px; }
+.view.active { display: block; }
+.card { background: var(--card); border-radius: var(--radius); padding: 28px; box-shadow: var(--shadow); border: 3px solid #f7e6d4; }
+
+/* 登入 */
+.login-card { max-width: 480px; margin: 24px auto; text-align: center; }
+.hero-animals { font-size: 46px; display: flex; justify-content: center; gap: 16px; margin-bottom: 10px; }
+.float-a { animation: bob 2.4s ease-in-out infinite; }
+.float-b { animation: bob 2.4s ease-in-out 0.3s infinite; }
+.float-c { animation: bob 2.4s ease-in-out 0.6s infinite; }
+.float-d { animation: bob 2.4s ease-in-out 0.9s infinite; }
+@keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+.subtitle { color: var(--muted); margin-top: 6px; font-size: 15px; }
+.form-group { text-align: left; margin: 16px 0; }
+.form-group label { display: block; font-weight: 700; margin-bottom: 6px; }
+.form-group input {
+  width: 100%; padding: 12px 16px; font-size: 17px; border-radius: 14px;
+  border: 2.5px solid #e8d5c2; outline: none; font-family: inherit;
+}
+.form-group input:focus { border-color: var(--primary); }
+.avatar-picker { display: flex; justify-content: space-between; gap: 8px; }
+.avatar-opt {
+  flex: 1; font-size: 30px; padding: 8px 0; border-radius: 14px;
+  background: #fff6ea; border: 3px solid transparent;
+}
+.avatar-opt.selected { border-color: var(--primary); background: #ffe8d6; transform: scale(1.06); }
+.restore-link { margin-top: 14px; }
+
+/* 大廳 */
+.menu-header { text-align: center; margin-bottom: 22px; }
+.lang-toggle { display: inline-flex; background: #fff; padding: 6px; border-radius: 999px; border: 2px solid #f0decb; gap: 6px; }
+.lang-btn { padding: 10px 26px; border-radius: 999px; background: transparent; font-size: 17px; font-weight: 700; color: var(--muted); }
+.lang-btn.active { background: var(--mint); color: #fff; }
+.menu-tip { color: var(--muted); font-size: 14px; margin-top: 10px; }
+.section-label { font-size: 20px; font-weight: 900; margin: 22px 0 12px; color: #5c4b3c; }
+.card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; }
+.mode-card {
+  background: #fff; border-radius: var(--radius); padding: 20px;
+  border: 3px solid #f5e2ce; box-shadow: var(--shadow); cursor: pointer;
+  transition: transform 0.18s, border-color 0.18s; text-align: left;
+}
+.mode-card:hover { transform: translateY(-5px); border-color: var(--primary); }
+.card-emoji { font-size: 38px; margin-bottom: 6px; }
+.mode-card h3 { margin: 4px 0 6px; font-size: 20px; }
+.mode-card p { margin: 0 0 12px; color: var(--muted); font-size: 14px; line-height: 1.5; }
+.tag { display: inline-block; background: #fff1e0; color: #c45d2a; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+.game-card-bubble { background: linear-gradient(145deg, #e8f6ff, #ffffff); border-color: #bfe3ff; }
+.game-card-cat { background: linear-gradient(145deg, #edf9f3, #ffffff); border-color: #bde6d3; }
+
+/* 練習區 */
+.play-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; flex-wrap: wrap; gap: 10px; }
+.stats-bar { display: flex; gap: 16px; background: #fff; padding: 8px 18px; border-radius: 999px; border: 2px solid #f0decb; font-weight: 700; }
+.pill-soft { background: #e8f8f0; color: #1f7a5c; padding: 2px 10px; border-radius: 999px; }
+.practice-stage { text-align: center; padding: 36px 24px; }
+.meaning-hint { font-size: 18px; color: #2f855a; font-weight: 700; min-height: 28px; margin-bottom: 8px; }
+.target-display { font-size: 40px; font-weight: 900; letter-spacing: 2px; margin-bottom: 24px; line-height: 1.4; }
+.char-ok { color: #2f9e66; }
+.char-err { color: #e53e3e; background: #ffe5e5; border-radius: 6px; }
+.char-cur { border-bottom: 4px solid var(--primary); }
+.input-wrap input {
+  width: min(600px, 100%); padding: 14px 20px; font-size: 24px; text-align: center;
+  border-radius: 16px; border: 3px solid #e6d3c0; outline: none; font-family: inherit;
+}
+.input-wrap input:focus { border-color: var(--sky); }
+.feedback-msg { min-height: 26px; margin-top: 12px; font-weight: 700; font-size: 16px; color: #e86f3f; }
+
+/* 虛擬鍵盤（英文指法顏色提示） */
+.keyboard-box { margin-top: 18px; background: #fff; padding: 14px; border-radius: 18px; border: 2px solid #f0decb; }
+.kb-row { display: flex; justify-content: center; gap: 6px; margin-bottom: 6px; }
+.kb-key {
+  min-width: 40px; height: 42px; display: flex; align-items: center; justify-content: center;
+  border-radius: 10px; font-weight: 700; font-size: 15px; border: 2px solid rgba(0,0,0,0.08);
+  background: #f5f5f5; color: #444;
+}
+.kb-key.space { min-width: 240px; }
+.kb-key.active { outline: 4px solid #ff8a5b; transform: scale(1.12); z-index: 2; }
+.f-pinky { background: #ffd6e0; }
+.f-ring { background: #ffefbe; }
+.f-mid { background: #d6f5d6; }
+.f-index { background: #d6eaff; }
+.f-thumb { background: #eee4ff; }
+
+/* 打字泡泡 */
+.bubble-arena {
+  position: relative; height: 420px; border-radius: 24px; overflow: hidden;
+  background: linear-gradient(180deg, #b8e4ff 0%, #e4f5ff 60%, #fef9ef 100%);
+  border: 4px solid #9fd3f7;
+}
+.bubble-item {
+  position: absolute; display: flex; align-items: center; justify-content: center;
+  padding: 12px 18px; min-width: 74px; border-radius: 999px;
+  font-size: 20px; font-weight: 900; color: #2b3a4a;
+  background: radial-gradient(circle at 30% 30%, #ffffff, rgba(255,255,255,0.65) 60%, rgba(168,218,255,0.75));
+  border: 2.5px solid rgba(255,255,255,0.9);
+  box-shadow: 0 8px 18px rgba(70,130,180,0.18);
+  white-space: nowrap;
+}
+.bubble-item.matched { border-color: #ff8a5b; background: #fff3d6; transform: scale(1.08); }
+.game-input-bar { display: flex; gap: 10px; margin-top: 14px; align-items: center; }
+.game-input-bar input {
+  flex: 1; padding: 12px 18px; font-size: 20px; border-radius: 999px;
+  border: 3px solid #e6d3c0; outline: none; font-family: inherit;
+}
+
+/* 小貓咪吃魚 */
+.cat-arena {
+  position: relative; border-radius: 24px; overflow: hidden;
+  background: linear-gradient(180deg, #dff5ea 0%, #c8edd9 100%);
+  border: 4px solid #98d8b7;
+}
+#cat-canvas { display: block; width: 100%; height: auto; }
+.fish-layer { position: absolute; inset: 0; pointer-events: none; }
+.fish-tag {
+  position: absolute; transform: translate(-50%, -50%);
+  background: #fff; border: 3px solid #6db8f7; border-radius: 999px;
+  padding: 5px 12px; font-size: 16px; font-weight: 900; white-space: nowrap;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+.fish-tag.locked { border-color: #ff8a5b; background: #fff3cc; transform: translate(-50%, -50%) scale(1.12); z-index: 5; }
+.lock-badge {
+  background: #fff3e0; border: 2px solid #ffd5a8; padding: 8px 14px;
+  border-radius: 999px; font-weight: 700; white-space: nowrap; font-size: 14px;
+}
+
+/* 彈窗 */
+.modal {
+  position: fixed; inset: 0; background: rgba(60, 52, 46, 0.45);
+  display: flex; align-items: center; justify-content: center; z-index: 50; padding: 16px;
+}
+.modal-card {
+  background: #fff; border-radius: 26px; padding: 28px; max-width: 440px; width: 100%;
+  text-align: center; box-shadow: var(--shadow); border: 4px solid #ffe4c4;
+}
+.result-stars { font-size: 46px; margin-bottom: 6px; }
+.result-stats { background: #fff7ed; border-radius: 16px; padding: 14px; margin: 14px 0; font-size: 17px; line-height: 1.8; font-weight: 700; }
+.upload-status { font-size: 13px; color: #2f855a; margin-bottom: 14px; font-weight: 700; }
+.modal-actions { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+textarea {
+  width: 100%; border-radius: 14px; border: 2px solid #e6d3c0; padding: 10px;
+  font-family: monospace; font-size: 13px; margin: 10px 0 14px;
+}

@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>森友打字樂園 🐾</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- 頂部導覽列 -->
+  <header class="topbar">
+    <div class="brand" id="go-home">
+      <span class="brand-icon">🐾</span>
+      <span class="brand-title">森友打字樂園</span>
+    </div>
+    <div class="topbar-right">
+      <div id="user-badge" class="user-badge hidden">
+        <span id="badge-avatar">🐱</span>
+        <span id="badge-name">訪客</span>
+        <span class="badge-stars">⭐ <b id="badge-star-count">0</b></span>
+        <button id="btn-save-code" class="mini-btn" title="存檔代碼">💾 存檔</button>
+        <button id="btn-logout" class="mini-btn" title="切換學生">切換</button>
+      </div>
+      <button id="btn-sound" class="icon-btn" title="音效開關">🔊 音效開</button>
+    </div>
+  </header>
+
+  <!-- 1. 登入畫面 -->
+  <section id="view-login" class="view active">
+    <div class="card login-card">
+      <div class="hero-animals">
+        <span class="float-a">🐱</span>
+        <span class="float-b">🐰</span>
+        <span class="float-c">🦊</span>
+        <span class="float-d">🐻</span>
+      </div>
+      <h1>歡迎來到森友打字樂園！</h1>
+      <p class="subtitle">輸入班級座號與暱稱，選一隻喜歡的動物夥伴一起出發吧！</p>
+
+      <div class="form-group">
+        <label for="input-classid">班級座號（例如：301-05）</label>
+        <input id="input-classid" type="text" placeholder="請輸入班級座號" maxlength="15" />
+      </div>
+      <div class="form-group">
+        <label for="input-nickname">你的暱稱</label>
+        <input id="input-nickname" type="text" placeholder="例如：小宇" maxlength="12" />
+      </div>
+      <div class="form-group">
+        <label>選擇動物夥伴</label>
+        <div class="avatar-picker" id="avatar-picker">
+          <button type="button" class="avatar-opt selected" data-avatar="🐱">🐱</button>
+          <button type="button" class="avatar-opt" data-avatar="🐰">🐰</button>
+          <button type="button" class="avatar-opt" data-avatar="🦊">🦊</button>
+          <button type="button" class="avatar-opt" data-avatar="🐻">🐻</button>
+          <button type="button" class="avatar-opt" data-avatar="🦉">🦉</button>
+          <button type="button" class="avatar-opt" data-avatar="🐶">🐶</button>
+        </div>
+      </div>
+
+      <button id="btn-login" class="primary-btn large-btn">開始冒險 🚀</button>
+      <div class="restore-link">
+        <button id="btn-open-import" class="text-btn">有魔法存檔碼？點這裡恢復進度</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. 主選單大廳 -->
+  <section id="view-menu" class="view">
+    <div class="menu-header">
+      <div class="lang-toggle">
+        <button id="lang-en" class="lang-btn active" data-lang="en">🔤 英文練習</button>
+        <button id="lang-zh" class="lang-btn" data-lang="zh">ㄅ 中文練習</button>
+      </div>
+      <p class="menu-tip">選一個關卡或小遊戲，練習紀錄會自動傳給老師喔！</p>
+    </div>
+
+    <div class="section-label">📚 基本練習</div>
+    <div class="card-grid" id="practice-grid"></div>
+
+    <div class="section-label">🎮 趣味小遊戲</div>
+    <div class="card-grid game-grid">
+      <div class="mode-card game-card-bubble" id="start-bubble-game">
+        <div class="card-emoji">🫧</div>
+        <h3>打字泡泡派對</h3>
+        <p>彩色泡泡緩緩飄起，打對裡面的字就能戳破拿高分與連擊！</p>
+        <span class="tag">輕快反應</span>
+      </div>
+      <div class="mode-card game-card-cat" id="start-cat-game">
+        <div class="card-emoji">🐱🐟</div>
+        <h3>小貓咪吃魚</h3>
+        <p>沒有時間限制！自由選擇想打的魚，吃越多貓咪身體越長喔！</p>
+        <span class="tag">無壓力放鬆</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. 基本練習畫面 -->
+  <section id="view-practice" class="view">
+    <div class="play-header">
+      <button class="back-btn" data-target="view-menu">⬅ 返回大廳</button>
+      <div class="stats-bar">
+        <span>進度：<b id="p-progress">0/0</b></span>
+        <span>正確率：<b id="p-acc">100%</b></span>
+        <span>速度：<b id="p-wpm">0</b> 字/分</span>
+      </div>
+    </div>
+
+    <div class="card practice-stage">
+      <div id="p-meaning" class="meaning-hint"></div>
+      <div id="p-target" class="target-display"></div>
+      <div class="input-wrap">
+        <input id="p-input" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="在這裡輸入上面的文字..." />
+      </div>
+      <div id="p-feedback" class="feedback-msg"></div>
+    </div>
+
+    <!-- 英文模式指法提示虛擬鍵盤 -->
+    <div id="virtual-keyboard" class="keyboard-box"></div>
+  </section>
+
+  <!-- 4. 小遊戲：打字泡泡 -->
+  <section id="view-bubble" class="view">
+    <div class="play-header">
+      <button class="back-btn" data-target="view-menu">⬅ 返回大廳</button>
+      <div class="stats-bar">
+        <span>分數：<b id="b-score">0</b></span>
+        <span>連擊：<b id="b-combo">0</b></span>
+        <span>漏掉：<b id="b-miss">0</b>/5</span>
+      </div>
+    </div>
+    <div class="bubble-arena" id="bubble-arena"></div>
+    <div class="game-input-bar">
+      <input id="b-input" type="text" autocomplete="off" placeholder="輸入泡泡上的字按 Enter 或自動戳破..." />
+      <button id="b-restart" class="primary-btn">重新開始</button>
+    </div>
+  </section>
+
+  <!-- 5. 小遊戲：小貓咪吃魚 -->
+  <section id="view-cat" class="view">
+    <div class="play-header">
+      <button class="back-btn" data-target="view-menu">⬅ 返回大廳</button>
+      <div class="stats-bar">
+        <span>已吃魚：<b id="c-eaten">0</b> 條</span>
+        <span>貓咪長度：<b id="c-length">3</b> 節</span>
+        <span class="pill-soft">🌿 無時間限制</span>
+      </div>
+    </div>
+    <div class="cat-arena" id="cat-arena">
+      <canvas id="cat-canvas" width="900" height="440"></canvas>
+      <div id="fish-layer" class="fish-layer"></div>
+    </div>
+    <div class="game-input-bar">
+      <span id="c-lock-badge" class="lock-badge">尚未鎖定魚兒</span>
+      <input id="c-input" type="text" autocomplete="off" placeholder="輸入任意一條魚上面的字，小貓咪就會游過去吃掉！" />
+      <button id="c-finish" class="primary-btn">儲存紀錄</button>
+    </div>
+  </section>
+
+  <!-- 結算視窗 -->
+  <div id="modal-result" class="modal hidden">
+    <div class="modal-card">
+      <div class="result-stars" id="r-stars">⭐⭐⭐</div>
+      <h2 id="r-title">太棒了！完成練習！</h2>
+      <div class="result-stats" id="r-stats"></div>
+      <div id="r-upload-status" class="upload-status">紀錄處理中...</div>
+      <div class="modal-actions">
+        <button id="r-again" class="primary-btn">再玩一次</button>
+        <button id="r-menu" class="secondary-btn">回大廳</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 存檔代碼視窗 -->
+  <div id="modal-save" class="modal hidden">
+    <div class="modal-card">
+      <h2 id="save-modal-title">💾 魔法存檔碼</h2>
+      <p class="subtitle">學校電腦會還原時，可以把這串代碼複製到你的 Notion 保存，下次貼上就能恢復所有星星！</p>
+      <textarea id="save-code-text" rows="3" placeholder="魔法存檔碼..."></textarea>
+      <div class="modal-actions">
+        <button id="btn-copy-code" class="primary-btn">複製代碼</button>
+        <button id="btn-apply-code" class="primary-btn">匯入恢復</button>
+        <button id="btn-close-save" class="secondary-btn">關閉</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
