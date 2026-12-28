@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>森友打字樂園 🐾</title>
+  <title>森友打字樂園</title>
   <link rel="stylesheet" href="style.css" />
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
 </head>
@@ -11,29 +11,27 @@
   <!-- 頂部導覽列 -->
   <header class="topbar">
     <div class="brand" id="go-home">
-      <span class="brand-icon">🐾</span>
+      <div class="brand-logo" id="brand-logo-svg"></div>
       <span class="brand-title">森友打字樂園</span>
     </div>
     <div class="topbar-right">
       <div id="user-badge" class="user-badge hidden">
-        <span id="badge-avatar">🐱</span>
+        <span id="badge-avatar" class="badge-avatar-svg"></span>
         <span id="badge-name">訪客</span>
-        <span class="badge-stars">⭐ <b id="badge-star-count">0</b></span>
+        <span class="badge-stars">
+          <svg viewBox="0 0 24 24" width="18" height="18" class="inline-icon"><path fill="#f59e0b" d="M12 2l2.9 6.26L22 9.27l-5 4.87L18.18 22 12 18.27 5.82 22 7 14.14 2 9.27l7.1-1.01z"/></svg>
+          <b id="badge-star-count">0</b>
+        </span>
         <button id="btn-logout" class="mini-btn" title="切換學生">切換</button>
       </div>
-      <button id="btn-sound" class="icon-btn" title="音效開關">🔊 音效開</button>
+      <button id="btn-sound" class="icon-btn" title="音效開關">音效開</button>
     </div>
   </header>
 
   <!-- 1. 登入畫面 -->
   <section id="view-login" class="view active">
     <div class="card login-card">
-      <div class="hero-animals">
-        <span class="float-a">🐱</span>
-        <span class="float-b">🐰</span>
-        <span class="float-c">🦊</span>
-        <span class="float-d">🐻</span>
-      </div>
+      <div class="hero-illustration" id="hero-animals"></div>
       <h1>歡迎來到森友打字樂園！</h1>
       <p class="subtitle">輸入班級座號，系統會自動找回你的星星與進度喔！</p>
 
@@ -47,17 +45,10 @@
       </div>
       <div class="form-group">
         <label>選擇動物夥伴</label>
-        <div class="avatar-picker" id="avatar-picker">
-          <button type="button" class="avatar-opt selected" data-avatar="🐱">🐱</button>
-          <button type="button" class="avatar-opt" data-avatar="🐰">🐰</button>
-          <button type="button" class="avatar-opt" data-avatar="🦊">🦊</button>
-          <button type="button" class="avatar-opt" data-avatar="🐻">🐻</button>
-          <button type="button" class="avatar-opt" data-avatar="🦉">🦉</button>
-          <button type="button" class="avatar-opt" data-avatar="🐶">🐶</button>
-        </div>
+        <div class="avatar-picker" id="avatar-picker"></div>
       </div>
 
-      <button id="btn-login" class="primary-btn large-btn">開始冒險 🚀</button>
+      <button id="btn-login" class="primary-btn large-btn">開始冒險</button>
     </div>
   </section>
 
@@ -65,28 +56,28 @@
   <section id="view-menu" class="view">
     <div class="menu-header">
       <div class="lang-toggle">
-        <button id="lang-en" class="lang-btn active" data-lang="en">🔤 英文練習</button>
-        <button id="lang-zh" class="lang-btn" data-lang="zh">ㄅ 中文練習</button>
+        <button id="lang-en" class="lang-btn active" data-lang="en">ABC 英文練習</button>
+        <button id="lang-zh" class="lang-btn" data-lang="zh">ㄅㄆㄇ 中文練習</button>
       </div>
-      <p class="menu-tip">選一個關卡或小遊戲，練習紀錄會自動傳給老師喔！</p>
+      <p class="menu-tip">選一個關卡或小遊戲，練習紀錄會自動傳給老師！</p>
     </div>
 
-    <div class="section-label">📚 基本練習</div>
+    <div class="section-label">基本練習</div>
     <div class="card-grid" id="practice-grid"></div>
 
-    <div class="section-label">🎮 趣味小遊戲</div>
+    <div class="section-label">趣味小遊戲</div>
     <div class="card-grid game-grid">
       <div class="mode-card game-card-bubble" id="start-bubble-game">
-        <div class="card-emoji">🫧</div>
+        <div class="card-illust" id="illust-bubble-card"></div>
         <h3>打字泡泡派對</h3>
-        <p>彩色泡泡緩緩飄起，打對裡面的字就能戳破拿高分與連擊！</p>
-        <span class="tag">輕快反應</span>
+        <p>彩色肥皂泡泡從珊瑚海飄起，打對裡面的字就能戳破拿連擊！</p>
+        <span class="tag tag-sky">輕快反應</span>
       </div>
       <div class="mode-card game-card-cat" id="start-cat-game">
-        <div class="card-emoji">🐱🐟</div>
+        <div class="card-illust" id="illust-cat-card"></div>
         <h3>小貓咪吃魚</h3>
-        <p>沒有時間限制！自由選擇想打的魚，吃越多貓咪身體越長喔！</p>
-        <span class="tag">無壓力放鬆</span>
+        <p>沒有時間限制！自由選擇想打的魚，吃越多橘貓身體越長！</p>
+        <span class="tag tag-mint">無壓力放鬆</span>
       </div>
     </div>
   </section>
@@ -94,7 +85,7 @@
   <!-- 3. 基本練習畫面 -->
   <section id="view-practice" class="view">
     <div class="play-header">
-      <button class="back-btn" data-target="view-menu">⬅ 返回大廳</button>
+      <button class="back-btn" data-target="view-menu">返回大廳</button>
       <div class="stats-bar">
         <span>進度：<b id="p-progress">0/0</b></span>
         <span>正確率：<b id="p-acc">100%</b></span>
@@ -103,43 +94,81 @@
     </div>
 
     <div class="card practice-stage">
+      <div id="p-mode-hint" class="mode-hint"></div>
       <div id="p-meaning" class="meaning-hint"></div>
       <div id="p-target" class="target-display"></div>
       <div class="input-wrap">
         <input id="p-input" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="在這裡輸入上面的文字..." />
+        <button id="p-submit-btn" class="primary-btn hidden">送出 (Enter)</button>
       </div>
       <div id="p-feedback" class="feedback-msg"></div>
     </div>
 
-    <!-- 英文模式指法提示虛擬鍵盤 -->
+    <!-- 中／英文雙模式指法提示虛擬鍵盤 -->
     <div id="virtual-keyboard" class="keyboard-box"></div>
+    <div class="finger-legend">
+      <span class="leg f-pinky">小指</span>
+      <span class="leg f-ring">無名指</span>
+      <span class="leg f-mid">中指</span>
+      <span class="leg f-index">食指</span>
+      <span class="leg f-thumb">拇指（空白鍵）</span>
+    </div>
   </section>
 
-  <!-- 4. 小遊戲：打字泡泡 -->
+  <!-- 4. 小遊戲：打字泡泡（海底珊瑚礁） -->
   <section id="view-bubble" class="view">
     <div class="play-header">
-      <button class="back-btn" data-target="view-menu">⬅ 返回大廳</button>
+      <button class="back-btn" data-target="view-menu">返回大廳</button>
       <div class="stats-bar">
         <span>分數：<b id="b-score">0</b></span>
         <span>連擊：<b id="b-combo">0</b></span>
         <span>漏掉：<b id="b-miss">0</b>/5</span>
       </div>
     </div>
-    <div class="bubble-arena" id="bubble-arena"></div>
+    <div class="bubble-arena" id="bubble-arena">
+      <div class="ocean-decor">
+        <svg viewBox="0 0 900 420" preserveAspectRatio="none" class="arena-bg-svg">
+          <defs>
+            <linearGradient id="seaGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#86d5f8"/>
+              <stop offset="65%" stop-color="#c9eeff"/>
+              <stop offset="100%" stop-color="#f7e8c8"/>
+            </linearGradient>
+          </defs>
+          <rect width="900" height="420" fill="url(#seaGrad)"/>
+          <!-- 陽光折射 -->
+          <polygon points="120,0 240,0 320,420 180,420" fill="rgba(255,255,255,0.18)"/>
+          <polygon points="520,0 640,0 740,420 600,420" fill="rgba(255,255,255,0.15)"/>
+          <!-- 沙丘 -->
+          <path d="M0,380 Q220,350 460,382 T900,375 L900,420 L0,420 Z" fill="#f3d9a4"/>
+          <!-- 左側珊瑚與海草 -->
+          <path d="M60,390 Q45,330 70,290 Q55,330 78,390 Z" fill="#34b399"/>
+          <path d="M88,392 Q110,340 90,305 Q102,345 104,392 Z" fill="#2b9d86"/>
+          <circle cx="145" cy="382" r="22" fill="#f9849e"/>
+          <circle cx="170" cy="388" r="16" fill="#ffadbe"/>
+          <!-- 右側海草與珊瑚 -->
+          <path d="M790,388 Q770,320 798,275 Q785,325 810,388 Z" fill="#34b399"/>
+          <path d="M830,390 Q855,340 835,300 Q845,342 848,390 Z" fill="#268f7a"/>
+          <circle cx="725" cy="386" r="20" fill="#ffb870"/>
+        </svg>
+      </div>
+      <div id="bubble-layer" class="bubble-layer"></div>
+      <div id="bubble-fx-layer" class="bubble-fx-layer"></div>
+    </div>
     <div class="game-input-bar">
-      <input id="b-input" type="text" autocomplete="off" placeholder="輸入泡泡上的字即可自動戳破..." />
+      <input id="b-input" type="text" autocomplete="off" placeholder="英文即時戳破；中文請選完字按 Enter 戳破！" />
       <button id="b-restart" class="primary-btn">重新開始</button>
     </div>
   </section>
 
-  <!-- 5. 小遊戲：小貓咪吃魚 -->
+  <!-- 5. 小遊戲：小貓咪吃魚（野餐池塘） -->
   <section id="view-cat" class="view">
     <div class="play-header">
-      <button class="back-btn" data-target="view-menu">⬅ 返回大廳</button>
+      <button class="back-btn" data-target="view-menu">返回大廳</button>
       <div class="stats-bar">
         <span>已吃魚：<b id="c-eaten">0</b> 條</span>
         <span>貓咪長度：<b id="c-length">4</b> 節</span>
-        <span class="pill-soft">🌿 無時間限制</span>
+        <span class="pill-soft">無時間限制</span>
       </div>
     </div>
     <div class="cat-arena" id="cat-arena">
@@ -147,8 +176,8 @@
       <div id="fish-layer" class="fish-layer"></div>
     </div>
     <div class="game-input-bar">
-      <span id="c-lock-badge" class="lock-badge">尚未鎖定魚兒</span>
-      <input id="c-input" type="text" autocomplete="off" placeholder="輸入任意一條魚上面的字，小貓咪就會游過去吃掉！" />
+      <span id="c-lock-badge" class="lock-badge">尚未鎖定目標</span>
+      <input id="c-input" type="text" autocomplete="off" placeholder="輸入任意一條魚上的字（中文請按 Enter 送出）！" />
       <button id="c-finish" class="primary-btn">儲存紀錄</button>
     </div>
   </section>
@@ -156,7 +185,7 @@
   <!-- 結算視窗 -->
   <div id="modal-result" class="modal hidden">
     <div class="modal-card">
-      <div class="result-stars" id="r-stars">⭐⭐⭐</div>
+      <div class="result-stars" id="r-stars"></div>
       <h2 id="r-title">太棒了！完成練習！</h2>
       <div class="result-stats" id="r-stats"></div>
       <div id="r-upload-status" class="upload-status">紀錄處理中...</div>
