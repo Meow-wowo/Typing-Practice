@@ -1,4 +1,3 @@
-// ★ 請將你的 Google Apps Script 網頁應用程式網址貼在下方引號內
 const GOOGLE_SHEET_URL = "https://script.google.com/macros/s/AKfycbzYL3uFiygnHSKMOJu9elbiTt689wfxQ3GnHmyoDqm2aqmx7PZfsStA4jwj05ieKTus/exec";
 
 const QUESTION_BANK = {
@@ -139,7 +138,6 @@ const QUESTION_BANK = {
   }
 };
 
-// 英文虛擬鍵盤指法配置
 const KB_ROWS = [
   ["q","w","e","r","t","y","u","i","o","p"],
   ["a","s","d","f","g","h","j","k","l",";"],

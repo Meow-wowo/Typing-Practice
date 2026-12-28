@@ -1,10 +1,9 @@
-// ===== 狀態與存檔 =====
-const STORAGE_KEY = "forest_typing_user_v1";
-let user = { classId: "", nickname: "", avatar: "🐱", stars: 0, records: [] };
+// ===== 狀態與音效 =====
+const STORAGE_KEY = "forest_typing_user_v2";
+let user = { classId: "", nickname: "", avatar: "🐱", stars: 0 };
 let currentLang = "en";
 let soundOn = true;
 
-// 音效（Web Audio API，無震動）
 const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
 function playTone(freq, dur = 0.08, type = "sine", vol = 0.08) {
   if (!soundOn) return;
@@ -41,7 +40,7 @@ function loadLocal() {
 }
 function updateTopBadge() {
   const badge = document.getElementById("user-badge");
-  if (!user.nickname) { badge.classList.add("hidden"); return; }
+  if (!user.classId) { badge.classList.add("hidden"); return; }
   badge.classList.remove("hidden");
   document.getElementById("badge-avatar").textContent = user.avatar;
   document.getElementById("badge-name").textContent = `${user.classId} ${user.nickname}`;
@@ -52,7 +51,7 @@ function updateTopBadge() {
 async function uploadRecord(payload) {
   const statusEl = document.getElementById("r-upload-status");
   if (!GOOGLE_SHEET_URL) {
-    statusEl.textContent = "（本機模式：老師尚未填入 Google 試算表網址）";
+    statusEl.textContent = "（本機模式：尚未設定試算表網址）";
     return;
   }
   statusEl.textContent = "正在傳送紀錄給老師... ⏳";
@@ -72,7 +71,7 @@ async function uploadRecord(payload) {
     });
     statusEl.textContent = "✅ 已成功傳送給老師！";
   } catch (err) {
-    statusEl.textContent = "⚠️ 傳送失敗，但進度已存在本機。";
+    statusEl.textContent = "⚠️ 傳送失敗，請檢查網路連線。";
   }
 }
 
@@ -84,13 +83,13 @@ function showView(id) {
   document.getElementById(id).classList.add("active");
 }
 
-// ===== 初始化與登入 =====
+// ===== 頂部按鈕與登入 =====
 document.getElementById("btn-sound").onclick = () => {
   soundOn = !soundOn;
   document.getElementById("btn-sound").textContent = soundOn ? "🔊 音效開" : "🔇 已靜音";
 };
 document.getElementById("go-home").onclick = () => {
-  if (user.nickname) showView("view-menu");
+  if (user.classId) showView("view-menu");
 };
 document.querySelectorAll(".back-btn").forEach(btn => {
   btn.onclick = () => showView(btn.dataset.target);
@@ -106,15 +105,40 @@ document.querySelectorAll(".avatar-opt").forEach(btn => {
   };
 });
 
-document.getElementById("btn-login").onclick = () => {
-  const cid = document.getElementById("input-classid").value.trim() || "000-00";
+document.getElementById("btn-login").onclick = async () => {
+  const cid = document.getElementById("input-classid").value.trim();
   const nick = document.getElementById("input-nickname").value.trim();
-  if (!nick) { alert("請先輸入你的暱稱喔！"); return; }
-  if (user.classId !== cid || user.nickname !== nick) {
-    user = { classId: cid, nickname: nick, avatar: chosenAvatar, stars: 0, records: [] };
-  } else {
-    user.avatar = chosenAvatar;
+  if (!cid) { alert("請先輸入班級座號喔！（例如：301-05）"); return; }
+
+  const btn = document.getElementById("btn-login");
+  const oldText = btn.textContent;
+  btn.disabled = true;
+  btn.textContent = "讀取進度中... ⏳";
+
+  user = { classId: cid, nickname: nick || cid, avatar: chosenAvatar, stars: 0 };
+
+  if (GOOGLE_SHEET_URL) {
+    try {
+      const res = await fetch(`${GOOGLE_SHEET_URL}?classId=${encodeURIComponent(cid)}`);
+      const info = await res.json();
+      if (info.found) {
+        user.stars = info.stars || 0;
+        user.nickname = nick || info.nickname || cid;
+        user.avatar = info.avatar || chosenAvatar;
+        alert(`歡迎回來，${user.nickname}！\n已為你找回之前的 ${user.stars} 顆星星 ⭐（共 ${info.count} 筆練習紀錄）`);
+      } else if (!nick) {
+        alert("找不到這個座號的舊紀錄，請輸入你的暱稱來建立新檔案喔！");
+        btn.disabled = false;
+        btn.textContent = oldText;
+        return;
+      }
+    } catch (err) {
+      console.warn("讀取試算表失敗，改用新進度登入", err);
+    }
   }
+
+  btn.disabled = false;
+  btn.textContent = oldText;
   saveLocal();
   renderMenu();
   showView("view-menu");
@@ -122,48 +146,10 @@ document.getElementById("btn-login").onclick = () => {
 };
 
 document.getElementById("btn-logout").onclick = () => {
-  user.nickname = "";
+  user = { classId: "", nickname: "", avatar: "🐱", stars: 0 };
+  localStorage.removeItem(STORAGE_KEY);
   updateTopBadge();
   showView("view-login");
-};
-
-// 魔法存檔碼
-function openSaveModal(isImport = false) {
-  const modal = document.getElementById("modal-save");
-  const ta = document.getElementById("save-code-text");
-  document.getElementById("save-modal-title").textContent = isImport ? "📥 貼上魔法存檔碼" : "💾 你的魔法存檔碼";
-  if (isImport) {
-    ta.value = "";
-    document.getElementById("btn-copy-code").classList.add("hidden");
-    document.getElementById("btn-apply-code").classList.remove("hidden");
-  } else {
-    ta.value = btoa(unescape(encodeURIComponent(JSON.stringify(user))));
-    document.getElementById("btn-copy-code").classList.remove("hidden");
-    document.getElementById("btn-apply-code").classList.add("hidden");
-  }
-  modal.classList.remove("hidden");
-}
-document.getElementById("btn-save-code").onclick = () => openSaveModal(false);
-document.getElementById("btn-open-import").onclick = () => openSaveModal(true);
-document.getElementById("btn-close-save").onclick = () => document.getElementById("modal-save").classList.add("hidden");
-document.getElementById("btn-copy-code").onclick = () => {
-  const ta = document.getElementById("save-code-text");
-  ta.select();
-  navigator.clipboard?.writeText(ta.value);
-  alert("存檔碼已複製！可以貼到 Notion 保存囉！");
-};
-document.getElementById("btn-apply-code").onclick = () => {
-  try {
-    const decoded = JSON.parse(decodeURIComponent(escape(atob(document.getElementById("save-code-text").value.trim()))));
-    user = decoded;
-    saveLocal();
-    document.getElementById("modal-save").classList.add("hidden");
-    renderMenu();
-    showView("view-menu");
-    sfx.win();
-  } catch (e) {
-    alert("代碼格式不正確，請重新貼上試試看！");
-  }
 };
 
 // ===== 主選單 =====
@@ -184,7 +170,7 @@ function renderMenu() {
     const card = document.createElement("div");
     card.className = "mode-card";
     card.innerHTML = `<div class="card-emoji">${lvl.emoji}</div><h3>${lvl.title}</h3><p>${lvl.desc}</p><span class="tag">${lvl.tag}</span>`;
-    card.onclick = () => startPractice(lvl);
+    card.onclick = () => { lastRetryFn = () => startPractice(lvl); startPractice(lvl); };
     grid.appendChild(card);
   });
 }
@@ -222,7 +208,7 @@ function highlightNextKey(ch) {
 function startPractice(level) {
   pState = {
     level, index: 0, startTime: Date.now(),
-    totalTyped: 0, errors: 0, totalChars: level.items.reduce((s, x) => s + x.text.length, 0)
+    totalTyped: 0, errors: 0
   };
   showView("view-practice");
   renderPracticeItem();
@@ -314,7 +300,8 @@ document.getElementById("r-again").onclick = () => {
 // ===== 小遊戲 1：打字泡泡 =====
 let bTimer = null, bLoop = null, bubbles = [], bScore = 0, bCombo = 0, bMiss = 0;
 function stopBubbleGame() {
-  clearInterval(bTimer); cancelAnimationFrame(bLoop);
+  clearInterval(bTimer);
+  cancelAnimationFrame(bLoop);
 }
 document.getElementById("start-bubble-game").onclick = () => { lastRetryFn = startBubbleGame; startBubbleGame(); };
 document.getElementById("b-restart").onclick = startBubbleGame;
@@ -333,7 +320,6 @@ function startBubbleGame() {
   spawnBubble();
   bTimer = setInterval(spawnBubble, 2200);
   const step = () => {
-    const arena = document.getElementById("bubble-arena");
     for (let i = bubbles.length - 1; i >= 0; i--) {
       const b = bubbles[i];
       b.y -= b.speed;
@@ -395,7 +381,7 @@ document.getElementById("b-input").addEventListener("input", (e) => {
   if (!matched && val.length > 0) sfx.key();
 });
 
-// ===== 小遊戲 2：小貓咪吃魚（無時間限制・身體變長） =====
+// ===== 小遊戲 2：小貓咪吃魚 =====
 let cLoop = null, catBody = [], fishes = [], cTargetFish = null, cEaten = 0, cGoal = null;
 function stopCatGame() { cancelAnimationFrame(cLoop); }
 document.getElementById("start-cat-game").onclick = () => { lastRetryFn = startCatGame; startCatGame(); };
@@ -450,21 +436,18 @@ function updateCatHUD() {
 document.getElementById("c-input").addEventListener("input", (e) => {
   const val = e.target.value.trim();
   if (!val) { cTargetFish = null; renderFishTags(); updateCatHUD(); return; }
-  // 智慧鎖定任一條開頭相符的魚
   if (!cTargetFish || !cTargetFish.text.startsWith(val)) {
     cTargetFish = fishes.find(f => f.text.startsWith(val)) || null;
   }
   renderFishTags();
   updateCatHUD();
   if (cTargetFish && cTargetFish.text === val) {
-    // 遊過去吃掉並長高一節！
     const eatenFish = cTargetFish;
     cGoal = { x: eatenFish.x, y: eatenFish.y };
     fishes = fishes.filter(f => f !== eatenFish);
     cTargetFish = null;
     e.target.value = "";
     cEaten++;
-    // 增加貓咪身體長度（尾巴長長兩節更有成就感！）
     const tail = catBody[catBody.length - 1];
     catBody.push({ x: tail.x, y: tail.y }, { x: tail.x, y: tail.y });
     spawnFish();
@@ -487,7 +470,6 @@ function drawCatLoop() {
   const ctx = canvas.getContext("2d");
   ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-  // 可愛草地點綴
   ctx.fillStyle = "rgba(255,255,255,0.45)";
   for (let i = 0; i < 6; i++) {
     ctx.beginPath();
@@ -495,20 +477,16 @@ function drawCatLoop() {
     ctx.fill();
   }
 
-  // 讓貓咪滑向最新吃掉的魚
   if (cGoal) {
     const head = catBody[0];
-    const dx = cGoal.x - head.x;
-    const dy = cGoal.y - head.y;
-    const dist = Math.hypot(dx, dy);
-    if (dist > 6) {
+    const dx = cGoal.x - head.x, dy = cGoal.y - head.y;
+    if (Math.hypot(dx, dy) > 6) {
       head.x += dx * 0.14;
       head.y += dy * 0.14;
     } else {
       cGoal = null;
     }
   }
-  // 身體一節一節跟隨（長長貓咪）
   for (let i = 1; i < catBody.length; i++) {
     const prev = catBody[i - 1], cur = catBody[i];
     const dx = prev.x - cur.x, dy = prev.y - cur.y;
@@ -519,7 +497,6 @@ function drawCatLoop() {
     }
   }
 
-  // 畫小魚
   fishes.forEach(f => {
     ctx.save();
     ctx.translate(f.x, f.y);
@@ -535,7 +512,6 @@ function drawCatLoop() {
     ctx.restore();
   });
 
-  // 畫貓咪身體（從尾巴畫到頭）
   for (let i = catBody.length - 1; i >= 1; i--) {
     const seg = catBody[i];
     ctx.fillStyle = i % 2 === 0 ? "#ffb36b" : "#ffa14d";
@@ -543,15 +519,12 @@ function drawCatLoop() {
     ctx.arc(seg.x, seg.y, 17, 0, Math.PI * 2);
     ctx.fill();
   }
-  // 畫可愛貓咪頭
   const head = catBody[0];
   ctx.save();
   ctx.translate(head.x, head.y);
   ctx.fillStyle = "#ff9d42";
-  // 耳朵
   ctx.beginPath(); ctx.moveTo(-16, -8); ctx.lineTo(-12, -26); ctx.lineTo(-2, -14); ctx.fill();
   ctx.beginPath(); ctx.moveTo(16, -8); ctx.lineTo(12, -26); ctx.lineTo(2, -14); ctx.fill();
-  // 臉
   ctx.beginPath(); ctx.arc(0, 0, 20, 0, Math.PI * 2); ctx.fill();
   ctx.fillStyle = "#3c342e";
   ctx.beginPath(); ctx.arc(-7, -3, 3, 0, Math.PI * 2); ctx.arc(7, -3, 3, 0, Math.PI * 2); ctx.fill();
@@ -564,7 +537,7 @@ function drawCatLoop() {
 
 // 啟動
 loadLocal();
-if (user.nickname) {
+if (user.classId) {
   updateTopBadge();
   renderMenu();
   showView("view-menu");

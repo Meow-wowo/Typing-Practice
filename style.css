@@ -7,8 +7,6 @@
   --primary-dark: #e86f3f;
   --mint: #5ec2a6;
   --sky: #6db8f7;
-  --lemon: #ffd166;
-  --berry: #f284b6;
   --radius: 22px;
   --shadow: 0 10px 24px rgba(122, 92, 65, 0.12);
 }
@@ -21,7 +19,6 @@ body {
   color: var(--ink);
   min-height: 100vh;
 }
-
 .hidden { display: none !important; }
 
 /* 頂部列 */
@@ -47,6 +44,7 @@ body {
 /* 按鈕 */
 button { font-family: inherit; cursor: pointer; border: none; transition: transform 0.15s, background 0.15s; }
 button:active { transform: scale(0.96); }
+button:disabled { opacity: 0.65; cursor: not-allowed; }
 .primary-btn {
   background: var(--primary); color: #fff; font-weight: 700;
   padding: 10px 22px; border-radius: 999px; font-size: 16px;
@@ -66,7 +64,6 @@ button:active { transform: scale(0.96); }
   background: #fff; border: 1.5px solid #ffd5a8; border-radius: 999px;
   padding: 3px 9px; font-size: 12px; font-weight: 700; color: var(--ink);
 }
-.text-btn { background: transparent; color: #e86f3f; font-weight: 700; text-decoration: underline; }
 
 /* 視圖容器 */
 .view { display: none; max-width: 980px; margin: 24px auto; padding: 0 18px 40px; }
@@ -95,7 +92,6 @@ button:active { transform: scale(0.96); }
   background: #fff6ea; border: 3px solid transparent;
 }
 .avatar-opt.selected { border-color: var(--primary); background: #ffe8d6; transform: scale(1.06); }
-.restore-link { margin-top: 14px; }
 
 /* 大廳 */
 .menu-header { text-align: center; margin-bottom: 22px; }
@@ -206,7 +202,3 @@ button:active { transform: scale(0.96); }
 .result-stats { background: #fff7ed; border-radius: 16px; padding: 14px; margin: 14px 0; font-size: 17px; line-height: 1.8; font-weight: 700; }
 .upload-status { font-size: 13px; color: #2f855a; margin-bottom: 14px; font-weight: 700; }
 .modal-actions { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
-textarea {
-  width: 100%; border-radius: 14px; border: 2px solid #e6d3c0; padding: 10px;
-  font-family: monospace; font-size: 13px; margin: 10px 0 14px;
-}
