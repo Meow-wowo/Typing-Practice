@@ -49,18 +49,31 @@ const QUESTION_BANK = {
         id: "en_home", title: "基準鍵位練習", icon: "kb",
         desc: "熟悉食指 F、J 定位鍵與基本英文字母。", tag: "初階・指法",
         items: [
-          { text: "asdf", hint: "左手四根手指" }, { text: "jkl;", hint: "右手四根手指" },
+          { text: "asdf", hint: "左手基準列" }, { text: "jkl;", hint: "右手基準列" },
           { text: "fall", hint: "秋天／掉落" }, { text: "dad", hint: "爸爸" },
-          { text: "ask", hint: "詢問" }, { text: "salad", hint: "沙拉" }
+          { text: "sad", hint: "難過" }, { text: "ask", hint: "詢問" },
+          { text: "glad", hint: "高興" }, { text: "flask", hint: "燒瓶" },
+          { text: "salad", hint: "沙拉" }, { text: "flag", hint: "旗幟" },
+          { text: "desk", hint: "書桌" }, { text: "hand", hint: "手" },
+          { text: "land", hint: "陸地" }, { text: "sand", hint: "沙子" }
         ]
       },
       {
-        id: "en_words", title: "動物與水果單字", icon: "apple",
-        desc: "國小必學的生活英文單字。", tag: "初階・單字",
+        id: "en_words", title: "動物與生活單字", icon: "apple",
+        desc: "國小必學的動物、水果與日常單字。", tag: "初階・單字",
         items: [
           { text: "cat", hint: "貓咪" }, { text: "dog", hint: "小狗" },
           { text: "rabbit", hint: "兔子" }, { text: "bear", hint: "小熊" },
-          { text: "apple", hint: "蘋果" }, { text: "happy", hint: "快樂" }
+          { text: "fox", hint: "狐狸" }, { text: "tiger", hint: "老虎" },
+          { text: "panda", hint: "熊貓" }, { text: "duck", hint: "鴨子" },
+          { text: "frog", hint: "青蛙" }, { text: "fish", hint: "小魚" },
+          { text: "apple", hint: "蘋果" }, { text: "banana", hint: "香蕉" },
+          { text: "orange", hint: "橘子" }, { text: "mango", hint: "芒果" },
+          { text: "grape", hint: "葡萄" }, { text: "lemon", hint: "檸檬" },
+          { text: "school", hint: "學校" }, { text: "book", hint: "書本" },
+          { text: "pencil", hint: "鉛筆" }, { text: "friend", hint: "朋友" },
+          { text: "happy", hint: "快樂" }, { text: "smile", hint: "微笑" },
+          { text: "sunny", hint: "晴朗" }, { text: "cloud", hint: "白雲" }
         ]
       },
       {
@@ -69,8 +82,14 @@ const QUESTION_BANK = {
         items: [
           { text: "I love cats.", hint: "我喜歡貓咪。" },
           { text: "Good morning!", hint: "早安！" },
+          { text: "How are you?", hint: "你好嗎？" },
           { text: "Have a nice day.", hint: "祝你有美好的一天。" },
-          { text: "Let us play together.", hint: "我們一起玩吧。" }
+          { text: "Let us play together.", hint: "我們一起玩吧。" },
+          { text: "The sun is bright.", hint: "陽光好明亮。" },
+          { text: "I like to read books.", hint: "我喜歡看書。" },
+          { text: "Thank you very much.", hint: "非常謝謝你。" },
+          { text: "See you tomorrow!", hint: "明天見！" },
+          { text: "You can do it!", hint: "你可以做到的！" }
         ]
       },
       {
@@ -79,30 +98,45 @@ const QUESTION_BANK = {
         items: [
           { text: "Time flies.", hint: "光陰似箭。" },
           { text: "Better late than never.", hint: "遲到總比不到好。" },
-          { text: "Practice makes perfect.", hint: "熟能生巧。" }
+          { text: "Practice makes perfect.", hint: "熟能生巧。" },
+          { text: "Honesty is the best policy.", hint: "誠實為上策。" },
+          { text: "No pain, no gain.", hint: "一分耕耘，一分收穫。" },
+          { text: "Every dog has its day.", hint: "人人都有出頭天。" },
+          { text: "Easier said than done.", hint: "說起來容易做起來難。" },
+          { text: "Actions speak louder than words.", hint: "事實勝於雄辯。" }
         ]
       }
     ],
-    gamePool: ["cat","dog","fox","owl","fish","bear","frog","duck","apple","mango","lemon","grape","happy","smile","star","cloud"]
+    gamePool: [
+      "cat","dog","fox","owl","fish","bear","frog","duck","lion","wolf","deer","bird",
+      "apple","mango","lemon","grape","peach","melon","berry","happy","smile","sunny",
+      "star","cloud","river","ocean","green","magic","music","pizza","candy","bread"
+    ]
   },
   zh: {
     levels: [
       {
         id: "zh_keys", title: "注音鍵位基礎", icon: "kb",
-        desc: "練習聲母與韻母位置，輸入注音符號按 Enter！", tag: "初階・注音鍵位",
+        desc: "完整 37 個注音鍵位練習，輸入後按 Enter！", tag: "初階・注音鍵位",
         isKeyDrill: true,
         items: [
-          { text: "ㄅ", key: "1", hint: "數字鍵 1（左手小指）" },
-          { text: "ㄆ", key: "q", hint: "英文鍵 Q（左手小指）" },
-          { text: "ㄇ", key: "a", hint: "英文鍵 A（左手小指）" },
-          { text: "ㄈ", key: "z", hint: "英文鍵 Z（左手小指）" },
-          { text: "ㄉ", key: "2", hint: "數字鍵 2（左手無名指）" },
-          { text: "ㄊ", key: "w", hint: "英文鍵 W（左手無名指）" },
-          { text: "ㄋ", key: "s", hint: "英文鍵 S（左手無名指）" },
-          { text: "ㄌ", key: "x", hint: "英文鍵 X（左手無名指）" },
-          { text: "ㄧ", key: "u", hint: "英文鍵 U（右手食指）" },
-          { text: "ㄨ", key: "j", hint: "英文鍵 J（右手食指）" },
-          { text: "ㄩ", key: "m", hint: "英文鍵 M（右手食指）" }
+          { text: "ㄅ", key: "1", hint: "數字 1" }, { text: "ㄆ", key: "q", hint: "Q" },
+          { text: "ㄇ", key: "a", hint: "A" }, { text: "ㄈ", key: "z", hint: "Z" },
+          { text: "ㄉ", key: "2", hint: "數字 2" }, { text: "ㄊ", key: "w", hint: "W" },
+          { text: "ㄋ", key: "s", hint: "S" }, { text: "ㄌ", key: "x", hint: "X" },
+          { text: "ㄍ", key: "e", hint: "E" }, { text: "ㄎ", key: "d", hint: "D" },
+          { text: "ㄏ", key: "c", hint: "C" }, { text: "ㄐ", key: "r", hint: "R" },
+          { text: "ㄑ", key: "f", hint: "F" }, { text: "ㄒ", key: "v", hint: "V" },
+          { text: "ㄓ", key: "5", hint: "數字 5" }, { text: "ㄔ", key: "t", hint: "T" },
+          { text: "ㄕ", key: "g", hint: "G" }, { text: "ㄖ", key: "b", hint: "B" },
+          { text: "ㄗ", key: "y", hint: "Y" }, { text: "ㄘ", key: "h", hint: "H" },
+          { text: "ㄙ", key: "n", hint: "N" }, { text: "ㄧ", key: "u", hint: "U" },
+          { text: "ㄨ", key: "j", hint: "J" }, { text: "ㄩ", key: "m", hint: "M" },
+          { text: "ㄚ", key: "8", hint: "數字 8" }, { text: "ㄛ", key: "i", hint: "I" },
+          { text: "ㄜ", key: "k", hint: "K" }, { text: "ㄝ", key: ",", hint: "逗點鍵 ," },
+          { text: "ㄞ", key: "9", hint: "數字 9" }, { text: "ㄠ", key: "l", hint: "L" },
+          { text: "ㄡ", key: ".", hint: "句點鍵 ." }, { text: "ㄢ", key: "0", hint: "數字 0" },
+          { text: "ㄣ", key: "p", hint: "P" }, { text: "ㄤ", key: ";", hint: "分號鍵 ;" }
         ]
       },
       {
@@ -111,7 +145,12 @@ const QUESTION_BANK = {
         items: [
           { text: "快樂", hint: "開心、喜悅" }, { text: "朋友", hint: "一起玩的好夥伴" },
           { text: "學校", hint: "上課學習的地方" }, { text: "彩虹", hint: "雨後天空的七色彩帶" },
-          { text: "小貓", hint: "喵喵叫的可愛動物" }, { text: "加油", hint: "鼓勵別人努力" }
+          { text: "小貓", hint: "喵喵叫的可愛動物" }, { text: "加油", hint: "鼓勵別人努力" },
+          { text: "微笑", hint: "輕輕地笑" }, { text: "星星", hint: "晚上閃閃發光" },
+          { text: "太陽", hint: "白天帶來陽光" }, { text: "白雲", hint: "天上飄來飄去" },
+          { text: "蝴蝶", hint: "在花叢飛舞" }, { text: "兔子", hint: "長耳朵愛跳跳" },
+          { text: "森林", hint: "有很多大樹" }, { text: "蘋果", hint: "紅紅脆脆的水果" },
+          { text: "西瓜", hint: "夏天涼涼的水果" }, { text: "海洋", hint: "藍藍大片的海水" }
         ]
       },
       {
@@ -121,7 +160,19 @@ const QUESTION_BANK = {
           { text: "畫蛇添足", hint: "多此一舉，反而弄巧成拙" },
           { text: "守株待兔", hint: "不努力只等好運降臨" },
           { text: "一舉兩得", hint: "做一件事同時得到兩種好處" },
-          { text: "井底之蛙", hint: "見識短淺的人" }
+          { text: "井底之蛙", hint: "見識短淺的人" },
+          { text: "對牛彈琴", hint: "對聽不懂的人說道理" },
+          { text: "水落石出", hint: "事情的真相終於明白" },
+          { text: "亡羊補牢", hint: "發現錯誤立刻補救還來得及" },
+          { text: "掩耳盜鈴", hint: "自己騙自己" },
+          { text: "狐假虎威", hint: "借著別人的威勢嚇唬人" },
+          { text: "半途而廢", hint: "做事情做到一半就放棄" },
+          { text: "一心一意", hint: "專心致志" },
+          { text: "馬馬虎虎", hint: "做事不認真、隨便" },
+          { text: "七手八腳", hint: "形容人多手雜、忙亂" },
+          { text: "五顏六色", hint: "顏色非常豐富" },
+          { text: "大顯身手", hint: "充分展現自己的本領" },
+          { text: "津津有味", hint: "吃得或看得非常開心" }
         ]
       },
       {
@@ -130,10 +181,20 @@ const QUESTION_BANK = {
         items: [
           { text: "早起的鳥兒有蟲吃", hint: "勤勞的人能先得到機會" },
           { text: "一分耕耘一分收穫", hint: "付出多少努力就有多少成果" },
-          { text: "小貓咪最喜歡吃魚。", hint: "喵喵喵～" }
+          { text: "天下無難事只怕有心人", hint: "只要用心就能克服困難" },
+          { text: "失敗為成功之母", hint: "從錯誤中學習就會成功" },
+          { text: "吃得苦中苦方為人上人", hint: "經歷努力才能成長" },
+          { text: "千里之行始於足下", hint: "再遠的目標也要從第一步開始" },
+          { text: "今天天氣真好！", hint: "適合出去玩" },
+          { text: "小貓咪最喜歡吃魚。", hint: "喵喵喵～" },
+          { text: "我們都是打字小達人。", hint: "繼續保持喔！" }
         ]
       }
     ],
-    gamePool: ["小貓","小魚","蘋果","西瓜","彩虹","星星","快樂","微笑","太陽","白雲","蝴蝶","兔子","森林","魔法","加油"]
+    gamePool: [
+      "小貓","小魚","蘋果","西瓜","彩虹","星星","快樂","微笑","太陽","白雲",
+      "蝴蝶","兔子","森林","魔法","加油","書本","鉛筆","汽水","蛋糕","麵包",
+      "熊貓","青蛙","大海","沙灘","星星","月亮","微風","花朵","音樂","夢想"
+    ]
   }
 };
