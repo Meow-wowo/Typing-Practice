@@ -557,5 +557,30 @@ function drawCatLoop() {
   cLoop = requestAnimationFrame(drawCatLoop);
 }
 
+// ===== 自動從 Google 試算表讀取額外題庫 =====
+async function loadSheetBank() {
+  if (!GOOGLE_SHEET_URL) return;
+  try {
+    const res = await fetch(`${GOOGLE_SHEET_URL}?action=getBank`);
+    const data = await res.json();
+    if (!data.ok || !Array.isArray(data.items)) return;
+    data.items.forEach(row => {
+      const bank = QUESTION_BANK[row.lang];
+      if (!bank) return;
+      if (row.levelId === "en_game" || row.levelId === "zh_game") {
+        if (!bank.gamePool.includes(row.text)) bank.gamePool.push(row.text);
+      } else {
+        const lvl = bank.levels.find(l => l.id === row.levelId);
+        if (lvl && !lvl.items.some(it => it.text === row.text)) {
+          lvl.items.push({ text: row.text, hint: row.hint });
+        }
+      }
+    });
+  } catch (e) {
+    console.warn("未載入試算表題庫，改用內建題庫", e);
+  }
+}
+loadSheetBank();
+
 loadLocal();
 if (user.classId) { updateTopBadge(); renderMenu(); showView("view-menu"); }
