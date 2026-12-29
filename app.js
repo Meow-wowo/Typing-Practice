@@ -185,7 +185,12 @@ pInput.addEventListener("compositionstart", () => { isComposing = true; });
 pInput.addEventListener("compositionend", () => { isComposing = false; });
 
 function startPractice(level) {
-  pState = { level, index: 0, startTime: Date.now(), totalTyped: 0, errors: 0 };
+  // 隨機洗牌並最多抽 10 題
+  const shuffled = [...level.items].sort(() => Math.random() - 0.5);
+  const picked = shuffled.slice(0, Math.min(10, shuffled.length));
+  const sessionLevel = { ...level, items: picked };
+
+  pState = { level: sessionLevel, index: 0, startTime: Date.now(), totalTyped: 0, errors: 0 };
   showView("view-practice");
   document.getElementById("p-mode-hint").textContent =
     currentLang === "zh" ? "中文模式：輸入並選字完成後，請按 Enter 送出！" : "英文模式：打對自動跳下一題！";
